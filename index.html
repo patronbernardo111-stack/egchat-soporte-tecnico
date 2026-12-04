@@ -192,6 +192,12 @@
     cargarReportes();
   }
 
+  // Al cargar la página, restaurar sesión si existe
+  (function iniciarSesion(){
+    var key = sesionKey();
+    if (key) mostrarPanel(key);
+  })();
+
   el('loginForm').addEventListener('submit', function(ev){
     ev.preventDefault();
     var u = el('usuario').value.trim();
