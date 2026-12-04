@@ -302,8 +302,11 @@
   }
 
   function cargarReportes(){
+    var key = adminKey || sesionKey();
+    if (!key) { aviso('No hay clave de administrador. Cierra sesión y vuelve a entrar.', false); return; }
+    adminKey = key;
     aviso('', true); el('msg').style.display = 'none';
-    fetch(API + '/api/admin/reports', { headers: { 'x-admin-key': adminKey } })      .then(function(r){
+    fetch(API + '/api/admin/reports', { headers: { 'x-admin-key': key } })      .then(function(r){
         if (r.status === 401 || r.status === 403) throw new Error('La clave de administrador (x-admin-key) no es válida (' + r.status + ').');
         if (!r.ok) throw new Error('El API respondió ' + r.status + '.');
         return r.json();
