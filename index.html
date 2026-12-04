@@ -71,9 +71,15 @@
       <label for="usuario">Usuario</label>
       <input id="usuario" autocomplete="username" required>
       <label for="clave">Contraseña</label>
-      <input id="clave" type="password" autocomplete="current-password" required>
+      <div style="position:relative">
+        <input id="clave" type="password" autocomplete="current-password" required style="padding-right:40px">
+        <span onclick="var i=document.getElementById('clave');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
+      </div>
       <label for="adminKey">Clave de administrador (x-admin-key)</label>
-      <input id="adminKey" type="password" placeholder="Se usa para las llamadas al API" autocomplete="off">
+      <div style="position:relative">
+        <input id="adminKey" type="password" placeholder="Se usa para las llamadas al API" autocomplete="off" style="padding-right:40px">
+        <span onclick="var i=document.getElementById('adminKey');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
+      </div>
       <button class="btn-main" type="submit" id="btnLogin">Entrar</button>
       <p class="err" id="loginErr"></p>
     </form>
