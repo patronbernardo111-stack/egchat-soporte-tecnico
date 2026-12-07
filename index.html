@@ -4,127 +4,226 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>EGCHAT — Panel de Soporte</title>
+<title>EGCHAT — Panel de Soporte Técnico</title>
 <style>
-  :root{ --g:#00c9a7; --b:#0066ff; --txt:#0d1b2a; --bg:#f4f7fa; }
+  :root{
+    --g:#00c9a7; --b:#0066ff;
+    --txt:#0f172a; --muted:#64748b; --bg:#f8fafc;
+    --card:#ffffff; --line:#e2e8f0;
+    --yellow:#fef3c7; --yellow-t:#92400e;
+    --blue:#dbeafe;   --blue-t:#1d4ed8;
+    --green:#d1fae5;  --green-t:#047857;
+    --grey:#e5e7eb;   --grey-t:#4b5563;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;background:var(--bg);color:var(--txt);font-size:16px}
   .grad{background:linear-gradient(135deg,var(--g),var(--b))}
-  /* LOGIN */
-  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-  .card{background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,50,120,.15);padding:32px;width:100%;max-width:380px}
-  .logo{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;margin:0 auto 12px}
-  h1{font-size:20px;text-align:center;margin-bottom:4px}
-  .sub{font-size:13px;color:#6b7a8d;text-align:center;margin-bottom:22px}
-  label{display:block;font-size:12px;font-weight:600;color:#42546b;margin:14px 0 6px}
-  input{width:100%;padding:11px 12px;border:1.5px solid #d7e0ea;border-radius:10px;font-size:15px;outline:none}
+
+  /* ============ LOGIN ============ */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,80,180,.18);padding:40px 36px;width:100%;max-width:420px}
+  .login-logo{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(0,102,255,.35)}
+  .login-card h1{font-size:22px;text-align:center;margin-bottom:4px}
+  .login-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:26px}
+  label{display:block;font-size:13px;font-weight:600;color:#475569;margin:16px 0 6px}
+  input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;outline:none;transition:border-color .15s}
   input:focus{border-color:var(--b)}
-  button{cursor:pointer;border:none;border-radius:10px;font-size:15px;font-weight:600}
-  .btn-main{width:100%;padding:12px;color:#fff;background:linear-gradient(135deg,var(--g),var(--b));margin-top:22px}
+  .btn{cursor:pointer;border:none;border-radius:12px;font-weight:700;font-family:inherit;transition:filter .15s, transform .05s}
+  .btn:active{transform:scale(.98)}
+  .btn-main{width:100%;padding:14px;color:#fff;background:linear-gradient(135deg,var(--g),var(--b));font-size:16px;margin-top:26px}
   .btn-main:disabled{opacity:.6;cursor:default}
-  .err{color:#d64545;font-size:13px;margin-top:12px;text-align:center;display:none}
-  /* PANEL */
-  #panel{display:none;padding:20px;max-width:1100px;margin:0 auto}
-  header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-  header.bar .brand{display:flex;align-items:center;gap:10px;color:#fff;padding:10px 16px;border-radius:12px}
-  header.bar .brand .logo{width:34px;height:34px;font-size:13px;margin:0}
-  header.bar .brand b{color:#fff}
-  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .btn-ghost{padding:9px 14px;background:#fff;border:1.5px solid #d7e0ea;color:#42546b;font-size:13px}
-  h2{font-size:17px;margin:8px 0 14px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .stat{background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 2px 10px rgba(0,50,120,.06);min-width:120px}
-  .stat b{display:block;font-size:20px}
-  .stat span{font-size:12px;color:#6b7a8d}
-  .table-wrap{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,50,120,.08);overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
-  th{background:#eef4fb;color:#3a4f66;text-align:left;padding:11px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
-  td{padding:11px 12px;border-top:1px solid #eef2f6;vertical-align:top;word-break:break-all}
-  .estado{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
-  .e-pendiente{background:#fff3d6;color:#9a6b00}
-  .e-revision{background:#e0edff;color:#0b4fc4}
-  .e-resuelto{background:#d9f6e9;color:#0a7a4a}
-  .e-descartado{background:#fde3e3;color:#b33}
-  .row-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .row-btns button{padding:5px 9px;font-size:11px;border-radius:8px;border:1px solid #d7e0ea;background:#fff;color:#3a4f66}
-  .row-btns button.activo{border-color:transparent;color:#fff}
-  .b-revision{background:#0b4fc4!important;color:#fff!important;border-color:#0b4fc4!important}
-  .b-resuelto{background:#0a7a4a!important;color:#fff!important;border-color:#0a7a4a!important}
-  .b-descartado{background:#b33!important;color:#fff!important;border-color:#b33!important}
-  .empty{padding:40px;text-align:center;color:#6b7a8d;font-size:14px}
-  .msg{padding:12px;border-radius:10px;font-size:13px;margin:12px 0;display:none}
-  .msg.err{background:#fdecec;color:#a33;display:block}
-  .msg.ok{background:#e2f8ec;color:#0a7a4a;display:block}
-  .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
-  footer{margin-top:26px;text-align:center;font-size:12px;color:#8a98a8}
+  .login-err{color:#dc2626;font-size:14px;margin-top:14px;text-align:center;display:none}
+
+  /* ============ LAYOUT ============ */
+  #panel{display:none;min-height:100vh}
+  .layout{display:flex;min-height:100vh}
+  .sidebar{width:240px;background:#fff;border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+  .side-brand{display:flex;align-items:center;gap:10px;padding:0 10px 20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .side-brand .mini{width:38px;height:38px;border-radius:10px;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .side-brand b{font-size:15px}
+  .side-brand span{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:15px;font-weight:600;color:#475569;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+  .nav-item:hover{background:#f1f5f9}
+  .nav-item.active{background:linear-gradient(135deg,rgba(0,201,167,.14),rgba(0,102,255,.14));color:var(--b)}
+  .nav-item .badge-n{margin-left:auto;background:var(--yellow);color:var(--yellow-t);font-size:12px;border-radius:99px;padding:1px 8px;font-weight:800}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{background:linear-gradient(135deg,var(--g),var(--b));color:#fff;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .topbar h1{font-size:22px}
+  .topbar p{font-size:13px;opacity:.9}
+  .btn-logout{background:rgba(255,255,255,.18);color:#fff;padding:10px 18px;font-size:14px;border:1px solid rgba(255,255,255,.35)}
+  .btn-logout:hover{background:rgba(255,255,255,.3)}
+  .content{padding:28px 32px;flex:1;max-width:1400px;width:100%}
+
+  /* ============ STATS ============ */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:28px}
+  .stat-card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(15,23,42,.06);display:flex;align-items:center;gap:16px}
+  .stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+  .stat-card b{display:block;font-size:30px;line-height:1.1}
+  .stat-card span{font-size:13px;color:var(--muted);font-weight:600}
+  .i-total{background:#ede9fe}.i-pend{background:var(--yellow)}.i-rev{background:var(--blue)}.i-res{background:var(--green)}.i-dis{background:var(--grey)}
+
+  /* ============ TOOLBAR ============ */
+  .toolbar{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:240px;position:relative}
+  .search input{padding:12px 14px 12px 42px}
+  .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.5}
+  select{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;font-family:inherit;outline:none}
+  .btn-ghost{padding:12px 16px;background:#fff;border:1.5px solid var(--line);color:#475569;font-size:14px}
+  .btn-ghost:hover{border-color:var(--b);color:var(--b)}
+
+  /* ============ TABLE ============ */
+  .table-wrap{background:var(--card);border-radius:18px;box-shadow:0 4px 20px rgba(15,23,42,.07);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  thead th{background:#f1f5f9;color:#334155;text-align:left;padding:14px 16px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  tbody tr.row-main{cursor:pointer;transition:background .1s}
+  tbody tr.row-main:hover{background:#f8fafc}
+  tbody td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:middle}
+  .cell-user{display:flex;align-items:center;gap:10px;min-width:0}
+  .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#e2e8f0}
+  .avatar-ini{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;flex-shrink:0}
+  .cell-user .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell-user .ph{font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+  .b-open{background:var(--yellow);color:var(--yellow-t)}
+  .b-reviewing{background:var(--blue);color:var(--blue-t)}
+  .b-resolved{background:var(--green);color:var(--green-t)}
+  .b-dismissed{background:var(--grey);color:var(--grey-t)}
+  .chev{transition:transform .2s;color:var(--muted)}
+  tr.expandida .chev{transform:rotate(90deg)}
+
+  /* ============ DETALLE EXPANDIDO ============ */
+  tr.row-detail td{background:#f8fafc;padding:0;border-top:1px dashed var(--line)}
+  .detail{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .detail-card h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:14px}
+  .person{display:flex;align-items:center;gap:14px}
+  .person .avatar,.person .avatar-ini{width:56px;height:56px;font-size:20px}
+  .person .nm{font-size:17px;font-weight:700}
+  .person .ph{font-size:14px;color:var(--muted)}
+  .person .sub{font-size:12px;color:var(--muted)}
+  .kv{font-size:14px;color:#334155;line-height:1.9}
+  .kv b{color:var(--txt)}
+  .det-id{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#94a3b8}
+  .det-actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-acc{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-size:15px;border-radius:12px;border:1.5px solid transparent}
+  .btn-review{background:var(--blue);color:var(--blue-t);border-color:#93c5fd}
+  .btn-resolve{background:var(--green);color:var(--green-t);border-color:#6ee7b7}
+  .btn-dismiss{background:var(--grey);color:var(--grey-t);border-color:#d1d5db}
+  .btn-acc:disabled{opacity:.45;cursor:default}
+  .empty{padding:56px;text-align:center;color:var(--muted);font-size:16px}
+  .msg{padding:14px 18px;border-radius:12px;font-size:14px;margin-bottom:18px;display:none}
+  .msg.err{background:#fee2e2;color:#b91c1c;display:block}
+  .msg.ok{background:#d1fae5;color:#047857;display:block}
+  .hint{font-size:12px;color:#94a3b8;margin-top:8px}
+
+  @media (max-width:900px){
+    .sidebar{display:none}
+    .content{padding:18px}
+    .topbar{padding:18px}
+  }
 </style>
 </head>
 <body>
 
 <!-- ============ LOGIN ============ -->
 <section id="login">
-  <div class="card">
-    <div class="logo grad">EG</div>
-    <h1>EGCHAT · Soporte</h1>
-    <p class="sub">Panel interno de gestión — acceso restringido</p>
+  <div class="login-card">
+    <div class="login-logo grad">EG</div>
+    <h1>EGCHAT · Soporte Técnico</h1>
+    <p class="login-sub">Panel interno de gestión — acceso restringido</p>
     <form id="loginForm">
       <label for="usuario">Usuario</label>
       <input id="usuario" autocomplete="username" required>
       <label for="clave">Contraseña</label>
       <div style="position:relative">
-        <input id="clave" type="password" autocomplete="current-password" required style="padding-right:40px">
-        <span onclick="var i=document.getElementById('clave');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
+        <input id="clave" type="password" autocomplete="current-password" required style="padding-right:44px">
+        <span onclick="var i=document.getElementById('clave');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
       </div>
       <label for="adminKey">Clave de administrador (x-admin-key)</label>
       <div style="position:relative">
-        <input id="adminKey" type="password" placeholder="Se usa para las llamadas al API" autocomplete="off" style="padding-right:40px">
-        <span onclick="var i=document.getElementById('adminKey');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
+        <input id="adminKey" type="password" placeholder="Se usa para las llamadas al API" autocomplete="off" style="padding-right:44px">
+        <span onclick="var i=document.getElementById('adminKey');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈'" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;user-select:none">👁️</span>
       </div>
-      <button class="btn-main" type="submit" id="btnLogin">Entrar</button>
-      <p class="err" id="loginErr"></p>
+      <button class="btn btn-main" type="submit" id="btnLogin">Entrar al panel</button>
+      <p class="login-err" id="loginErr"></p>
     </form>
   </div>
 </section>
 
 <!-- ============ PANEL ============ -->
 <section id="panel">
-  <header class="bar">
-    <div class="brand grad">
-      <div class="logo">EG</div>
-      <div><b>Panel de Soporte</b><div style="font-size:11px;opacity:.85">Reportes de usuarios</div></div>
-    </div>
-    <div class="actions">
-      <button class="btn-ghost" id="btnReload">↻ Actualizar</button>
-      <button class="btn-ghost" id="btnLogout">Cerrar sesión</button>
-    </div>
-  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="mini grad">EG</div>
+        <div><b>EGCHAT</b><span>Soporte técnico</span></div>
+      </div>
+      <button class="nav-item" id="navDash"><span>📊</span> Dashboard</button>
+      <button class="nav-item active" id="navRep"><span>🚩</span> Reportes <span class="badge-n" id="navPend">0</span></button>
+      <button class="nav-item" id="navUsr" title="Próximente"><span>👥</span> Usuarios</button>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1>Panel de Soporte Técnico</h1>
+          <p>Gestión y canalización de reportes de usuarios</p>
+        </div>
+        <button class="btn btn-logout" id="btnLogout">⏻ Cerrar sesión</button>
+      </header>
+      <div class="content">
 
-  <div class="stats" id="stats"></div>
-  <h2>Reportes recibidos</h2>
-  <div class="msg" id="msg"></div>
-  <div class="table-wrap">
-    <table id="tabla">
-      <thead><tr>
-        <th>Fecha</th><th>Motivo</th><th>Usuario reportado</th><th>Reportado por</th><th>Chat</th><th>Estado</th>
-      </tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    <div class="empty" id="vacio" style="display:none">Sin reportes por ahora.</div>
+        <div class="stats" id="stats"></div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="toolbar">
+          <div class="search">
+            <span class="ico">🔍</span>
+            <input id="buscar" placeholder="Buscar por nombre de usuario o motivo…" style="padding-left:42px">
+          </div>
+          <select id="filtroEstado">
+            <option value="todos">Todos los estados</option>
+            <option value="open">⏳ Pendientes</option>
+            <option value="reviewing">🔵 En revisión</option>
+            <option value="resolved">✅ Resueltos</option>
+            <option value="dismissed">🗑️ Descartados</option>
+          </select>
+          <button class="btn btn-ghost" id="btnReload">↻ Actualizar</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tabla">
+            <thead><tr>
+              <th style="width:28px"></th>
+              <th>Usuario reportado</th>
+              <th>Reportado por</th>
+              <th>Motivo</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="empty" id="vacio" style="display:none">No hay reportes que coincidan con la búsqueda.</div>
+        </div>
+        <p class="hint">Haz clic en una fila para ver el detalle completo del reporte.</p>
+
+      </div>
+    </div>
   </div>
-  <footer>EGCHAT · Panel de soporte técnico — uso interno</footer>
 </section>
 
 <script>
 (function(){
   'use strict';
-  // Credenciales verificadas en cliente: solo se guardan los hashes.
-  var PASS_HASH  = 'd4fd13927a4eba608a10255adfcbfc13dcb08c60ebe0bf9ebbe9dcba8a888a2b';
-  var USER_HASH  = 'e04da2eb807e08c278366cfe8e727540857e412c4db18235082bc9feaa70b83f';
+  var PASS_HASH = 'd4fd13927a4eba608a10255adfcbfc13dcb08c60ebe0bf9ebbe9dcba8a888a2b';
+  var USER_HASH = 'e04da2eb807e08c278366cfe8e727540857e412c4db18235082bc9feaa70b83f';
   var API = 'https://egchat-api-xlxj.onrender.com';
   var LS = 'egchat_admin_sesion';
 
+  // ---------- utilidades ----------
   function sha256hex(str){
-    // Buffer -> hex via palabras (evita dependencias)
     var bytes = new TextEncoder().encode(str);
     var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
       0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -139,7 +238,7 @@
     var words = new Array(total / 4).fill(0);
     for (var i = 0; i < l; i++) words[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
     words[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
-    words[total / 4 - 1] = l << 3; // bits (cabe: < 2^32)
+    words[total / 4 - 1] = l << 3;
     var w = new Array(64);
     function rotr(x,n){ return (x >>> n) | (x << (32 - n)); }
     for (i = 0; i < total; i += 64){
@@ -177,22 +276,119 @@
       return raw && raw.k ? decodeURIComponent(escape(atob(raw.k))) : null;
     } catch(e){ return null; }
   }
-  function logout(){
-    localStorage.removeItem(LS);
-    location.reload();
-  }
 
   var el = function(id){ return document.getElementById(id); };
   var adminKey = null;
+  var reportes = [];            // todos los reportes cargados
+  var cacheUsuarios = {};       // cache de /api/admin/users/:id dentro de la sesión
+  var peticionesUsuarios = {};  // deduplica peticiones en vuelo
 
+  // ---------- datos de usuario (con cache por id) ----------
+  function usuarioCache(id){
+    return new Promise(function(resolve){
+      if (!id) return resolve(null);
+      if (cacheUsuarios[id]) return resolve(cacheUsuarios[id]);
+      if (peticionesUsuarios[id]) return peticionesUsuarios[id].then(resolve);
+      peticionesUsuarios[id] = fetch(API + '/api/admin/users/' + encodeURIComponent(id), { headers: { 'x-admin-key': adminKey } })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(u){
+          cacheUsuarios[id] = u || { id: id, _falla: true };
+          delete peticionesUsuarios[id];
+          return cacheUsuarios[id];
+        })
+        .catch(function(){
+          cacheUsuarios[id] = { id: id, _falla: true };
+          delete peticionesUsuarios[id];
+          return cacheUsuarios[id];
+        });
+      peticionesUsuarios[id].then(resolve);
+    });
+  }
+
+  // ---------- presentación de usuario ----------
+  var PALETA = ['#00c9a7','#0066ff','#8b5cf6','#f59e0b','#ef4444','#06b6d4','#ec4899','#10b981'];
+  function colorDe(id){
+    var h = 0;
+    for (var i = 0; i < String(id || '').length; i++) h = (h * 31 + String(id).charCodeAt(i)) >>> 0;
+    return PALETA[h % PALETA.length];
+  }
+  function iniciales(nombre){
+    var partes = String(nombre || '').trim().split(/\s+/).filter(Boolean);
+    if (!partes.length) return '?';
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  }
+  function avatarHTML(u, clase){
+    if (u && u.avatar_url){
+      return '<img class="avatar ' + (clase || '') + '" src="' + esc(u.avatar_url) + '" alt="" onerror="this.outerHTML=avatarFallback(this.dataset.uid,this.dataset.nm,\'' + (clase || '') + '\')" data-uid="' + esc(u.id) + '" data-nm="' + esc(u.full_name || '') + '">';
+    }
+    return avatarFallback(u && u.id, u && u.full_name, clase);
+  }
+  function avatarFallback(id, nombre, clase){
+    return '<span class="avatar-ini ' + (clase || '') + '" style="background:' + colorDe(id) + '">' + esc(iniciales(nombre)) + '</span>';
+  }
+  window.avatarFallback = avatarFallback; // para el onerror del <img>
+
+  function nombreDe(u){
+    if (!u) return 'Cargando…';
+    if (u._falla) return 'Usuario no disponible';
+    return u.full_name || u.phone || 'Sin nombre';
+  }
+  function telDe(u){
+    if (!u) return '';
+    if (u._falla) return '';
+    return u.phone || '';
+  }
+  function rolDe(u){
+    if (!u || u._falla) return '';
+    var r = u.role;
+    if (r === 'super_admin') return 'Administrador';
+    if (r === 'admin') return 'Soporte';
+    return r ? r : '';
+  }
+
+  // ---------- escape / formato ----------
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtFecha(v){
+    if (!v) return '—';
+    var d = new Date(v);
+    if (isNaN(d)) return String(v);
+    return d.toLocaleString('es-ES', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  function horaCorta(v){
+    if (!v) return '';
+    var d = new Date(v);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString('es-ES', {day:'2-digit',month:'short',year:'2-digit'}) + ' · ' +
+           d.toLocaleTimeString('es-ES', {hour:'2-digit',minute:'2-digit'});
+  }
+
+  var RAZONES = {
+    spam:'Spam', inappropriate:'Contenido inapropiado', scam:'Fraude / estafa',
+    harassment:'Acoso', other:'Otro', comportamiento_inapropiado:'Comportamiento inapropiado'
+  };
+  var ESTADOS = {
+    open:      ['Pendiente',   'b-open',      '⏳'],
+    reviewing: ['En revisión', 'b-reviewing', '🔵'],
+    resolved:  ['Resuelto',    'b-resolved',  '✅'],
+    dismissed: ['Descartado',  'b-dismissed', '🗑️']
+  };
+  function estadoDe(s){
+    var k = (s || 'open').toLowerCase();
+    return ESTADOS[k] ? k : 'open';
+  }
+
+  // ---------- sesión ----------
   function mostrarPanel(key){
     adminKey = key;
     el('login').style.display = 'none';
     el('panel').style.display = 'block';
     cargarReportes();
   }
-
-  // Al cargar la página, restaurar sesión si existe
   (function iniciarSesion(){
     var key = sesionKey();
     if (key) mostrarPanel(key);
@@ -220,120 +416,204 @@
     mostrarPanel(k);
   });
 
-  el('btnLogout').addEventListener('click', logout);
+  el('btnLogout').addEventListener('click', function(){
+    localStorage.removeItem(LS);
+    location.reload();
+  });
   el('btnReload').addEventListener('click', function(){ cargarReportes(); });
+
+  // navegación (dashboard = vista con stats; reportes = tabla; usuarios = placeholder)
+  el('navDash').addEventListener('click', function(){
+    activarNav('navDash');
+    el('vacio').scrollIntoView({behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  el('navRep').addEventListener('click', function(){
+    activarNav('navRep');
+    el('tabla').scrollIntoView({behavior:'smooth'});
+  });
+  el('navUsr').addEventListener('click', function(){
+    aviso('👥 El módulo de Usuarios estará disponible próximamente.', true);
+  });
+  function activarNav(id){
+    ['navDash','navRep','navUsr'].forEach(function(n){ el(n).classList.toggle('active', n === id); });
+  }
+
+  el('buscar').addEventListener('input', renderTabla);
+  el('filtroEstado').addEventListener('change', renderTabla);
 
   function aviso(texto, ok){
     var m = el('msg');
+    if (!texto){ m.className = 'msg'; m.textContent = ''; m.style.display = 'none'; return; }
     m.className = 'msg ' + (ok ? 'ok' : 'err');
     m.textContent = texto;
   }
 
-  function fmtFecha(v){
-    if (!v) return '—';
-    var d = new Date(v);
-    if (isNaN(d)) return String(v);
-    return d.toLocaleString('es-ES', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  }
-
-  function esc(s){
-    return String(s == null ? '—' : s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
-
-  var RAZONES = {
-    spam:'Spam', inappropriate:'Contenido inapropiado', scam:'Fraude / estafa',
-    harassment:'Acoso', other:'Otro', comportamiento_inapropiado:'Comportamiento inapropiado'
-  };
-
-  function claseEstado(e){
-    e = (e || '').toLowerCase();
-    if (e === 'reviewing') return ['En revisión', 'e-revision'];
-    if (e === 'resolved') return ['Resuelto', 'e-resuelto'];
-    if (e === 'dismissed') return ['Descartado', 'e-descartado'];
-    return [e || 'Pendiente', 'e-pendiente'];
-  }
-
-  function normEstado(valor){
-    var map = { 'En revisión':'reviewing', 'Resuelto':'resolved', 'Descartado':'dismissed' };
-    return map[valor];
-  }
-
-  function renderReportes(lista){
-    var tbody = el('tbody');
-    tbody.innerHTML = '';
-    el('vacio').style.display = lista.length ? 'none' : 'block';
-    el('tabla').style.display = lista.length ? 'table' : 'none';
-    var cont = { pendiente:0, revision:0, resuelto:0, descartado:0 };
-    lista.forEach(function(r){
-      var est = claseEstado(r.status || r.estado);
-      if (est[1] === 'e-revision') cont.revision++;
-      else if (est[1] === 'e-resuelto') cont.resuelto++;
-      else if (est[1] === 'e-descartado') cont.descartado++;
-      else cont.pendiente++;
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td>' + esc(fmtFecha(r.created_at)) + '</td>' +
-        '<td>' + esc(RAZONES[r.reason] || r.reason || '—') + (r.details ? '<div class="mono" style="color:#6b7a8d;margin-top:4px">' + esc(String(r.details).slice(0,180)) + '</div>' : '') + '</td>' +
-        '<td class="mono">' + esc(r.reported_user_id) + '</td>' +
-        '<td class="mono">' + esc(r.reporter_id) + '</td>' +
-        '<td class="mono">' + esc(r.chat_id) + '</td>' +
-        '<td><span class="estado ' + est[1] + '">' + esc(est[0]) + '</span>' +
-        '<div class="row-btns">' +
-          '<button data-id="' + esc(r.id) + '" data-estado="En revisión" class="' + (est[0]==='En revisión'?'activo b-revision':'') + '">En revisión</button>' +
-          '<button data-id="' + esc(r.id) + '" data-estado="Resuelto" class="' + (est[0]==='Resuelto'?'activo b-resuelto':'') + '">Resuelto</button>' +
-          '<button data-id="' + esc(r.id) + '" data-estado="Descartado" class="' + (est[0]==='Descartado'?'activo b-descartado':'') + '">Descartado</button>' +
-        '</div></td>';
-      tbody.appendChild(tr);
-    });
-    el('stats').innerHTML =
-      stat('Total', lista.length) + stat('Pendientes', cont.pendiente) +
-      stat('En revisión', cont.revision) + stat('Resueltos', cont.resuelto) + stat('Descartados', cont.descartado);
-    tbody.querySelectorAll('button[data-id]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        cambiarEstado(btn.getAttribute('data-id'), btn.getAttribute('data-estado'));
-      });
-    });
-  }
-
-  function stat(label, n){
-    return '<div class="stat"><b>' + n + '</b><span>' + label + '</span></div>';
-  }
-
+  // ---------- carga ----------
   function cargarReportes(){
     var key = adminKey || sesionKey();
-    if (!key) { aviso('No hay clave de administrador. Cierra sesión y vuelve a entrar.', false); return; }
+    if (!key){ aviso('No hay clave de administrador. Cierra sesión y vuelve a entrar.', false); return; }
     adminKey = key;
-    aviso('', true); el('msg').style.display = 'none';
-    fetch(API + '/api/admin/reports', { headers: { 'x-admin-key': key } })      .then(function(r){
+    aviso('', true);
+    fetch(API + '/api/admin/reports', { headers: { 'x-admin-key': key } })
+      .then(function(r){
         if (r.status === 401 || r.status === 403) throw new Error('La clave de administrador (x-admin-key) no es válida (' + r.status + ').');
         if (!r.ok) throw new Error('El API respondió ' + r.status + '.');
         return r.json();
       })
       .then(function(data){
-        var lista = Array.isArray(data) ? data : (data.reports || []);
-        renderReportes(lista);
+        reportes = Array.isArray(data) ? data : (data.reports || []);
+        renderStats();
+        precargarUsuarios();
+        renderTabla();
       })
       .catch(function(e){
         aviso('No se pudo cargar los reportes: ' + e.message, false);
-        renderReportes([]);
+        reportes = [];
+        renderStats();
+        renderTabla();
       });
   }
 
-  function cambiarEstado(id, estado){
-    aviso('Actualizando estado…', true);
+  // pide los datos de todos los usuarios implicados (una vez por id, cacheado)
+  function precargarUsuarios(){
+    var ids = {};
+    reportes.forEach(function(r){
+      if (r.reported_user_id) ids[r.reported_user_id] = 1;
+      if (r.reporter_id) ids[r.reporter_id] = 1;
+    });
+    Object.keys(ids).forEach(function(id){ usuarioCache(id).then(renderTabla); });
+  }
+
+  function contarEstados(){
+    var c = { open:0, reviewing:0, resolved:0, dismissed:0 };
+    reportes.forEach(function(r){ c[estadoDe(r.status)]++; });
+    return c;
+  }
+
+  function renderStats(){
+    var c = contarEstados();
+    el('navPend').textContent = c.open;
+    var items = [
+      ['i-total','📋','Total de reportes', reportes.length],
+      ['i-pend','⏳','Pendientes', c.open],
+      ['i-rev','🔍','En revisión', c.reviewing],
+      ['i-res','✅','Resueltos', c.resolved],
+      ['i-dis','🗑️','Descartados', c.dismissed]
+    ];
+    el('stats').innerHTML = items.map(function(it){
+      return '<div class="stat-card"><div class="stat-icon ' + it[0] + '">' + it[1] + '</div>' +
+             '<div><b>' + it[3] + '</b><span>' + it[2] + '</span></div></div>';
+    }).join('');
+  }
+
+  function filaCoincide(r, uRep, uRep2, q, filtro){
+    if (filtro !== 'todos' && estadoDe(r.status) !== filtro) return false;
+    if (!q) return true;
+    var motivo = RAZONES[r.reason] || r.reason || '';
+    var det = r.details || '';
+    var nombres = [nombreDe(uRep), nombreDe(uRep2), telDe(uRep), telDe(uRep2)].join(' ').toLowerCase();
+    return (motivo + ' ' + det + ' ' + nombres).toLowerCase().indexOf(q) !== -1;
+  }
+
+  // ---------- tabla con filas expandibles ----------
+  function renderTabla(){
+    var q = el('buscar').value.trim().toLowerCase();
+    var filtro = el('filtroEstado').value;
+    var tbody = el('tbody');
+    tbody.innerHTML = '';
+    var visibles = [];
+    reportes.forEach(function(r){
+      var uRep = cacheUsuarios[r.reported_user_id] || null;
+      var uRep2 = cacheUsuarios[r.reporter_id] || null;
+      if (filaCoincide(r, uRep, uRep2, q, filtro)) visibles.push({ r: r, uRep: uRep, uRep2: uRep2 });
+    });
+    el('vacio').style.display = visibles.length ? 'none' : 'block';
+    el('tabla').style.display = visibles.length ? 'table' : 'none';
+
+    visibles.forEach(function(item){
+      var r = item.r, k = estadoDe(r.status), est = ESTADOS[k];
+      var tr = document.createElement('tr');
+      tr.className = 'row-main';
+      tr.dataset.id = r.id;
+      tr.innerHTML =
+        '<td style="text-align:center"><span class="chev">▶</span></td>' +
+        '<td><div class="cell-user" data-uid="' + esc(r.reported_user_id) + '">' +
+            avatarHTML(item.uRep) +
+            '<div style="min-width:0"><div class="nm">' + esc(nombreDe(item.uRep)) + '</div>' +
+            '<div class="ph">' + esc(telDe(item.uRep) || '…') + '</div></div></div></td>' +
+        '<td><div class="cell-user" data-uid="' + esc(r.reporter_id) + '">' +
+            avatarHTML(item.uRep2) +
+            '<div style="min-width:0"><div class="nm">' + esc(nombreDe(item.uRep2)) + '</div>' +
+            '<div class="ph">' + esc(telDe(item.uRep2) || '…') + '</div></div></div></td>' +
+        '<td>' + esc(RAZONES[r.reason] || r.reason || '—') + '</td>' +
+        '<td style="white-space:nowrap">' + esc(horaCorta(r.created_at)) + '</td>' +
+        '<td><span class="badge ' + est[1] + '">' + est[2] + ' ' + est[0] + '</span></td>';
+      tbody.appendChild(tr);
+
+      var trd = document.createElement('tr');
+      trd.className = 'row-detail';
+      trd.style.display = 'none';
+      trd.dataset.id = r.id;
+      trd.innerHTML = '<td colspan="6"><div class="detail" data-uid="' + esc(r.id) + '">' +
+        tarjetaPersona('👤 Usuario reportado', r.reported_user_id, item.uRep) +
+        tarjetaPersona('📣 Reportado por', r.reporter_id, item.uRep2) +
+        '<div class="detail-card"><h4>🗒️ Motivo y detalles</h4><div class="kv">' +
+          '<b>' + esc(RAZONES[r.reason] || r.reason || '—') + '</b><br>' +
+          (r.details ? esc(r.details) : '<i style="color:#94a3b8">Sin detalles adicionales</i>') +
+        '</div></div>' +
+        '<div class="detail-card"><h4>🕘 Información</h4><div class="kv">' +
+          '<b>Fecha y hora:</b> ' + esc(fmtFecha(r.created_at)) + '<br>' +
+          '<b>Estado:</b> ' + est[2] + ' ' + est[0] + '<br>' +
+          '<b>Chat:</b> ' + (r.chat_id ? '<span class="det-id">' + esc(r.chat_id) + '</span>' : 'No asociado a chat') + '<br>' +
+          '<b>ID del reporte:</b> <span class="det-id">' + esc(r.id) + '</span>' +
+        '</div></div>' +
+        '<div class="det-actions">' +
+          '<button class="btn btn-acc btn-review" data-id="' + esc(r.id) + '" data-estado="reviewing" ' + (k === 'reviewing' ? 'disabled' : '') + '>🔍 Marcar en revisión</button>' +
+          '<button class="btn btn-acc btn-resolve" data-id="' + esc(r.id) + '" data-estado="resolved" ' + (k === 'resolved' ? 'disabled' : '') + '>✅ Resolver</button>' +
+          '<button class="btn btn-acc btn-dismiss" data-id="' + esc(r.id) + '" data-estado="dismissed" ' + (k === 'dismissed' ? 'disabled' : '') + '>🗑️ Descartar</button>' +
+        '</div></div></td>';
+      tbody.appendChild(trd);
+
+      tr.addEventListener('click', function(){
+        var abierto = trd.style.display !== 'none';
+        // cierra las demás
+        tbody.querySelectorAll('tr.row-detail').forEach(function(d){ d.style.display = 'none'; });
+        tbody.querySelectorAll('tr.row-main').forEach(function(m){ m.classList.remove('expandida'); });
+        if (!abierto){ trd.style.display = 'table-row'; tr.classList.add('expandida'); }
+      });
+
+      trd.querySelectorAll('button.btn-acc').forEach(function(btn){
+        btn.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          cambiarEstado(btn.dataset.id, btn.dataset.estado);
+        });
+      });
+    });
+  }
+
+  function tarjetaPersona(titulo, uid, u){
+    return '<div class="detail-card"><h4>' + titulo + '</h4><div class="person" data-uid="' + esc(uid) + '">' +
+      avatarHTML(u) +
+      '<div><div class="nm">' + esc(nombreDe(u)) + '</div>' +
+      '<div class="ph">' + esc(telDe(u) || '…') + '</div>' +
+      '<div class="sub">' + (rolDe(u) ? esc(rolDe(u)) + ' · ' : '') + (u && u.online_status ? '🟢 En línea' : '⚪ Desconectado') + '</div></div></div></div>';
+  }
+
+  function cambiarEstado(id, estadoApi){
+    var etiqueta = ESTADOS[estadoApi] ? ESTADOS[estadoApi][0] : estadoApi;
+    aviso('Actualizando estado a «' + etiqueta + '»…', true);
     fetch(API + '/api/admin/reports/' + encodeURIComponent(id), {
       method: 'PATCH',
       headers: { 'x-admin-key': adminKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: normEstado(estado) })
+      body: JSON.stringify({ status: estadoApi })
     })
     .then(function(r){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json().catch(function(){ return {}; });
     })
     .then(function(){
-      aviso('Estado actualizado a «' + estado + '».', true);
+      aviso('Estado actualizado a «' + etiqueta + '».', true);
       cargarReportes();
     })
     .catch(function(e){
@@ -341,9 +621,7 @@
     });
   }
 
-  // Sesión previa: si ya hay clave guardada, se precarga en el campo
-  // (usuario y contraseña se re-piden siempre). El panel no se reabre solo
-  // porque la clave exista — exige credenciales en cada visita.
+  // Sesión previa: precargar la clave en el campo (credenciales se re-piden siempre)
   var prev = sesionKey();
   if (prev) el('adminKey').value = prev;
 })();
